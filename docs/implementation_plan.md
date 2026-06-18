@@ -181,11 +181,11 @@ graph TD
 ---
 
 ### Phase 8: Staging E2E, Safety Audit, Runbook
-* **Status**: `[ ] PENDING`
+* **Status**: `[x] COMPLETED`
 * **Tasks**:
-  - Connect script to unified live staging Google Docs and Gmail MCP server (`chay-mcp-server-production.up.railway.app`) via SSE.
-  - Run comprehensive safety audit on PII filter effectiveness.
-  - Write step-by-step runbook for system monitoring and manual overrides.
+  - `[x]` Connect script to unified live staging Google Docs and Gmail MCP server (`chay-mcp-server-production.up.railway.app`) via SSE.
+  - `[x]` Run comprehensive safety audit on PII filter effectiveness.
+  - `[x]` Write step-by-step runbook for system monitoring and manual overrides.
 * **Deliverables**: E2E verified logs, safety audit sign-off, and `docs/runbook.md`.
 * **Exit Criteria**: Staging document section is appended successfully via the unified remote `chay-mcp-server-production.up.railway.app` MCP server.
 * **Risks & Mitigation**: OAuth scopes limits. Mitigated by requesting narrow, read-write specific workspace grants.
@@ -194,12 +194,12 @@ graph TD
 ---
 
 ### Phase 9: Production Doc, Scheduler, Go-Live
-* **Status**: `[ ] PENDING`
+* **Status**: `[x] COMPLETED`
 * **Tasks**:
-  - Configure production target Google Doc ID.
-  - Deploy orchestrator to runner environment (e.g. GitHub Actions, local server runner, or task scheduler).
-  - Schedule cron triggers for Monday morning IST.
-  - Enable production send-mode for notifications.
+  - `[x]` Configure production target Google Doc ID.
+  - `[x]` Deploy orchestrator to runner environment (e.g. GitHub Actions, local server runner, or task scheduler).
+  - `[x]` Schedule cron triggers for Monday morning IST.
+  - `[x]` Enable production send-mode for notifications.
 * **Deliverables**: Production scheduler configuration files (YAML/Cron) and live reporting channel.
 * **Exit Criteria**: Weekly automated runs execute successfully without manual intervention.
 * **Risks & Mitigation**: Credentials expiry. Mitigated by setting up long-lived service account tokens or token refresh notifications.

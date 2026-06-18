@@ -83,7 +83,11 @@ Layer 1 — Data Retrieval       [ Play Store Scraper ] ──> [ Review Normali
 
 ```
 MCPAIAutomation/
+├── .github/
+│   └── workflows/
+│       └── pulse-weekly.yml    # Weekly run workflow (cron scheduler)
 ├── .env.example                # Environment variables configuration template
+├── .gitignore                  # Git ignore configuration
 ├── config/
 │   ├── pipeline.yaml           # Core pipeline limits and ML config
 │   └── products/
@@ -91,7 +95,9 @@ MCPAIAutomation/
 ├── docs/
 │   ├── architecture.md         # System design and specifications
 │   ├── context.md              # Functional overview and design goals
-│   └── implementation_plan.md  # Detailed, phase-wise implementation plan
+│   ├── deployment.md           # Production deployment configuration guide
+│   ├── implementation_plan.md  # Detailed, phase-wise implementation plan
+│   └── runbook.md              # Operational runbook & troubleshooting manual
 ├── edge-case.md               # Quality and robustness edge cases documentation
 ├── mcp_servers/
 │   └── playstore_mcp/          # Node-based Play Store scraping MCP server
@@ -100,22 +106,35 @@ MCPAIAutomation/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py               # Pydantic configuration loader
+│   ├── main.py                 # CLI entry point (run, status, backfill)
+│   ├── delivery/
+│   │   ├── __init__.py
+│   │   └── client.py           # Google Docs & Gmail MCP SSE delivery adapter
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── client.py           # Play Store MCP client wrapper
 │   │   ├── models.py           # Data models (Review, RawReview)
 │   │   ├── normalizer.py       # Language (Hinglish/ASCII) and emoji scrubbing
 │   │   └── run_ingestion.py    # Local review cache CLI entry point
-│   └── pipeline/
-│       ├── clustering.py       # Embeddings (OpenAI/HF), UMAP, HDBSCAN, TF-IDF
-│       ├── quote_validator.py  # Character-exact quote validator
-│       ├── scrubber.py         # PII scrubber (phone/email/IDs)
-│       └── summarizer.py       # LLM orchestrator and representative samples selection
+│   ├── pipeline/
+│   │   ├── clustering.py       # Embeddings (OpenAI/HF), UMAP, HDBSCAN, TF-IDF
+│   │   ├── orchestrator.py     # E2E review processing pipeline driver
+│   │   ├── quote_validator.py  # Character-exact quote validator
+│   │   ├── scrubber.py         # PII scrubber (phone/email/IDs)
+│   │   └── summarizer.py       # LLM orchestrator and representative samples selection
+│   └── state/
+│       ├── __init__.py
+│       └── database.py         # SQLite audit log and run ledger implementation
 └── tests/
     ├── __init__.py
     ├── test_config.py          # Config validation tests
+    ├── test_delivery.py        # Delivery adapter and fallback tests
     ├── test_ingestion.py       # Normalizer, emoji, Hinglish detection tests
-    └── test_pipeline.py        # Embeddings, clustering fallbacks, quote validator tests
+    ├── test_main.py            # CLI subcommand integration tests
+    ├── test_orchestrator.py    # Pipeline orchestrator flow tests
+    ├── test_pipeline.py        # Embeddings, clustering fallbacks, quote validator tests
+    ├── test_safety.py          # PII scrubbing and verification test suite
+    └── test_state.py           # SQLite database state transaction tests
 ```
 
 This layout keeps MCP servers, the pulse pipeline, and configuration separable while shipping everything from one repo.
